@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Редагування{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Редагувати фото</h5>
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+      {% csrf_token %}
+      <div class="col-md-6">
+        {{ form.title.label_tag }} {{ form.title }}
+      </div>
+      <div class="col-md-6">
+        {{ form.image.label_tag }} {{ form.image }}
+      </div>
+      <div class="col-12">
+        {{ form.description.label_tag }} {{ form.description }}
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Зберегти</button>
+        <a href="{% url 'detail' object.pk %}" class="btn btn-secondary">Скасувати</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

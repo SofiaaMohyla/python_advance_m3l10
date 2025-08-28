@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Галерея{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Завантажити нове фото</h5>
+    <form action="{% url 'upload' %}" method="post" enctype="multipart/form-data" class="row g-3">
+      {% csrf_token %}
+      <div class="col-md-6">
+        {{ form.title.label_tag }} {{ form.title }}
+      </div>
+      <div class="col-md-6">
+        {{ form.image.label_tag }} {{ form.image }}
+      </div>
+      <div class="col-12">
+        {{ form.description.label_tag }} {{ form.description }}
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Завантажити</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row">
+  {% for photo in photos %}
+    <div class="col-md-4 mb-4">
+      {% include "gallery/_photo_card.html" with photo=photo %}
+    </div>
+  {% empty %}
+    <p class="text-muted">Поки що немає фото. Додайте перше! 🎉</p>
+  {% endfor %}
+</div>
+{% endblock %}

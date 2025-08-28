@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Видалити{% endblock %}
+
+{% block content %}
+<div class="alert alert-warning shadow-sm">
+  <h5 class="mb-3">Підтвердити видалення</h5>
+  <p>Видалити <strong>{{ object.title|default:"Фото #"|add:object.pk }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Так, видалити</button>
+    <a href="{% url 'detail' object.pk %}" class="btn btn-secondary">Скасувати</a>
+  </form>
+</div>
+{% endblock %}
